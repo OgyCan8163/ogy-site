@@ -1,4 +1,5 @@
 import { buildSystemPrompt } from "@/lib/twin";
+import { assistant } from "@/lib/content";
 
 const MODEL = "meta/muse-ember-1.1:free";
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
@@ -45,7 +46,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
     console.error("[chat] OPENROUTER_API_KEY is not set");
-    return textError("The digital twin isn't configured yet.", 500);
+    return textError(`${assistant.name} isn't configured yet.`, 500);
   }
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
     return textError(
       status === 429
         ? "The AI service is busy right now. Please try again in a moment."
-        : "The digital twin is unavailable right now. Please try again.",
+        : `${assistant.name} is unavailable right now. Please try again.`,
       status,
     );
   }
