@@ -8,8 +8,8 @@ import { openTwinChat } from "./TwinChat";
 import { Pipeline } from "./Pipeline";
 
 const meta = [
-  { k: "Role", v: profile.role },
-  { k: "At", v: profile.company },
+  { k: "Seeking", v: "Staff-level roles" },
+  { k: "Previously", v: profile.previousCompany },
   { k: "Base", v: profile.location },
   { k: "Focus", v: "AI · Ad Tech · Data Platforms" },
 ];
@@ -48,7 +48,7 @@ export function Hero() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           <span className="flex items-center gap-2.5">
             <span className="size-1.5 rounded-full bg-acid animate-pulse-dot" />
-            Currently building at {profile.company}
+            {profile.status}
           </span>
           <span className="hidden sm:block">Portfolio / v1.0 / 2026</span>
         </div>
@@ -56,7 +56,7 @@ export function Hero() {
         <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-acid">
-              <Scramble text="Data Science & Analytics Engineering" />
+              <Scramble text="Staff Data & Analytics Engineering" />
             </p>
             <h1 className="mt-6 text-[clamp(3.6rem,11vw,9.5rem)] font-semibold leading-[0.86] tracking-[-0.055em]">
               <span className="block">{profile.firstName}</span>
