@@ -1,5 +1,7 @@
 # ogy-site: personal portfolio with an AI career assistant
 
+**Live at [oguzcangoz.com](https://www.oguzcangoz.com)**
+
 The personal site of **Ogy Cangoz**, Senior Analytics Engineer at Warner Bros. Discovery. It has a dark "enterprise meets edgy" design, six case studies, and **Nellie**: an AI version of my golden retriever who answers visitors' questions about my career.
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)
@@ -93,7 +95,7 @@ src/
 
 ## Deploy
 
-The site deploys as-is to [Vercel](https://vercel.com/new). Import the repo and add `OPENROUTER_API_KEY` as an environment variable. The chat's rate limiter is in-memory, so for public traffic swap in a shared store such as Upstash Redis. See the improvement notes in the tutorial.
+The live site runs on [Vercel](https://vercel.com) at [oguzcangoz.com](https://www.oguzcangoz.com), and every push to `main` redeploys it. To host your own copy, import the repo on [Vercel](https://vercel.com/new) and add `OPENROUTER_API_KEY` as an environment variable. The chat's rate limiter is in-memory, so for public traffic swap in a shared store such as Upstash Redis. See the improvement notes in the tutorial.
 
 ## Learn how it was built
 
