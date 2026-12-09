@@ -5,14 +5,17 @@ export const profile = {
   firstName: "Ogy",
   lastName: "Cangoz",
   role: "Senior Analytics Engineer",
-  company: "Warner Bros. Discovery",
+  // Most recent employer and title. Left on Dec 4, 2026.
+  previousCompany: "Warner Bros. Discovery",
+  previousTitle: "Senior Analytics Engineer",
+  status: "Open to new roles",
   location: "New York City Metro",
   email: "ocangoz2@gmail.com",
   linkedin: "https://www.linkedin.com/in/ocangoz",
   headline: "Data Science & Analytics Engineer",
   tagline: "AI-driven data products & ad tech systems.",
   intro:
-    "Seven-plus years building AI-driven analytics products, scalable data platforms, experimentation frameworks and decision intelligence for high-volume ad tech.",
+    "Seven-plus years building AI-driven analytics products, scalable data platforms, experimentation frameworks and decision intelligence for high-volume ad tech, owning the work end to end from architecture to business outcome.",
 };
 
 // The chat assistant shown on every page (see src/lib/twin.ts for its instructions).
@@ -21,7 +24,7 @@ export const assistant = {
   avatar: "/nellie.jpg",
   description: "Ogy's golden retriever",
   suggestions: [
-    "What does Ogy do at Warner Bros. Discovery?",
+    "What did Ogy do at Warner Bros. Discovery?",
     "Tell me about Olli Answers",
     "How did Ogy cut ~$900K in Snowflake spend?",
     "What's Ogy's tech stack?",
@@ -37,7 +40,7 @@ export const stats = [
 ];
 
 export const about = {
-  lead: "I translate ambiguous business problems into scalable analytical solutions that move product strategy, operations and revenue.",
+  lead: "I turn ambiguous, cross-team business problems into data platforms and products that move product strategy, operations and revenue.",
   body: [
     "My work sits where data engineering meets ad tech. I partner with Product, Sales, Marketing and Engineering to define metrics, build trusted datasets, set governance standards and put self-service analytics in people's hands, across enterprise-scale platforms serving brands like HBO Max, CNN and Bleacher Report.",
     "Lately that means shipping AI into the workflow: LLM-powered assistants, anomaly detection systems and automated reporting that cut the ticket queue and get answers to stakeholders faster. Underneath it all is the unglamorous part I care about most: experimentation, causal measurement, attribution and data quality that make the numbers trustworthy.",
@@ -111,7 +114,7 @@ export const journey: Role[] = [
     company: "Warner Bros. Discovery",
     title: "Senior Analytics Engineer",
     start: "Mar 2020",
-    end: "Present",
+    end: "Dec 2026",
     duration: "6 yrs 10 mos",
     location: "New York, NY",
     summary:
@@ -124,7 +127,6 @@ export const journey: Role[] = [
       "Automated recurring ad hoc reporting into governed Looker explores with Product, Ad Ops, HBO Max, CNN and Bleacher Report teams.",
     ],
     tags: ["Snowflake", "Databricks", "Airflow", "Looker", "LLMs", "FreeWheel"],
-    current: true,
   },
   {
     company: "3Q Digital",
