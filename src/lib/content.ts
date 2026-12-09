@@ -8,7 +8,7 @@ export const profile = {
   // Most recent employer and title. Left on Dec 4, 2026.
   previousCompany: "Warner Bros. Discovery",
   previousTitle: "Senior Analytics Engineer",
-  status: "Open to Staff-level roles",
+  status: "Open to new roles",
   location: "New York City Metro",
   email: "ocangoz2@gmail.com",
   linkedin: "https://www.linkedin.com/in/ocangoz",

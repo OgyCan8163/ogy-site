@@ -8,7 +8,7 @@ import { openTwinChat } from "./TwinChat";
 import { Pipeline } from "./Pipeline";
 
 const meta = [
-  { k: "Seeking", v: "Staff-level roles" },
+  { k: "Seeking", v: "New roles" },
   { k: "Previously", v: profile.previousCompany },
   { k: "Base", v: profile.location },
   { k: "Focus", v: "AI · Ad Tech · Data Platforms" },
