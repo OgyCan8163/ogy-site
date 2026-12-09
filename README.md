@@ -2,7 +2,7 @@
 
 **Live at [oguzcangoz.com](https://www.oguzcangoz.com)**
 
-The personal site of **Ogy Cangoz**, a Staff-level data and analytics engineer, most recently Senior Analytics Engineer at Warner Bros. Discovery. It has a dark "enterprise meets edgy" design, six case studies, and **Nellie**: an AI version of my golden retriever who answers visitors' questions about my career.
+The personal site of **Ogy Cangoz**, Senior Analytics Engineer, most recently at Warner Bros. Discovery. It has a dark "enterprise meets edgy" design, six case studies, and **Nellie**: an AI version of my golden retriever who answers visitors' questions about my career.
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)

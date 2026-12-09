@@ -4,8 +4,7 @@ export const profile = {
   name: "Ogy Cangoz",
   firstName: "Ogy",
   lastName: "Cangoz",
-  // Positioning (the level Ogy is targeting). Actual past titles live in `journey`.
-  role: "Staff Data & Analytics Engineer",
+  role: "Senior Analytics Engineer",
   // Most recent employer and title. Left on Dec 4, 2026.
   previousCompany: "Warner Bros. Discovery",
   previousTitle: "Senior Analytics Engineer",
@@ -13,7 +12,7 @@ export const profile = {
   location: "New York City Metro",
   email: "ocangoz2@gmail.com",
   linkedin: "https://www.linkedin.com/in/ocangoz",
-  headline: "Staff Data & Analytics Engineer",
+  headline: "Data Science & Analytics Engineer",
   tagline: "AI-driven data products & ad tech systems.",
   intro:
     "Seven-plus years building AI-driven analytics products, scalable data platforms, experimentation frameworks and decision intelligence for high-volume ad tech, owning the work end to end from architecture to business outcome.",
