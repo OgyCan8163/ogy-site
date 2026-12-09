@@ -39,6 +39,16 @@ text appears live  ◀── plain-text stream ◀── SSE → text transform 
 2. [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts) is the only code that sees `OPENROUTER_API_KEY`. It turns OpenRouter's server-sent events into a plain text stream, closes as soon as the model signals it has finished, and cancels the upstream request if the visitor leaves.
 3. [`src/components/TwinChat.tsx`](src/components/TwinChat.tsx) reads the stream chunk by chunk to render the answer as it arrives. Any button on the page can open it through a small custom event.
 
+## Chat analytics
+
+Every question to Nellie is logged to Postgres (Neon) and summarized on a public, live dashboard at [/nellie](https://www.oguzcangoz.com/nellie).
+
+- **Capture:** [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts) records the question, answer, timing and token counts as the answer streams. It saves the row with Next.js `after()`, so logging never slows the chat or breaks it if the database is down.
+- **Topics:** simple keyword rules in [`src/lib/analytics.ts`](src/lib/analytics.ts), so tagging costs no extra AI calls.
+- **Dashboard:** [`src/app/nellie/page.tsx`](src/app/nellie/page.tsx) reads a cached SQL rollup ([`src/lib/stats.ts`](src/lib/stats.ts)) that refreshes about once a minute. It shows aggregates only, never raw questions.
+- **Privacy:** visitors are counted with a salted hash, not their IP address. Rows are deleted after 12 months, and the chat tells visitors that questions are logged.
+- **Schema:** SQL migrations in [`db/migrations/`](db/migrations). They run automatically before every build (`npm run db:migrate` runs them by hand).
+
 ## Tech stack
 
 | Layer | Choice |
@@ -48,6 +58,7 @@ text appears live  ◀── plain-text stream ◀── SSE → text transform 
 | Styling | Tailwind CSS 4 with CSS-variable design tokens |
 | Fonts | Geist, Geist Mono, Instrument Serif (served by the site via `next/font`) |
 | AI | OpenRouter chat completions (`meta/muse-ember-1.1:free`), streamed |
+| Data | Postgres on Neon (`@neondatabase/serverless`), cached with `use cache` |
 | Linting | ESLint with `eslint-config-next` |
 
 ## Run it locally
@@ -58,7 +69,7 @@ You'll need Node.js 20.9 or newer and a free [OpenRouter](https://openrouter.ai)
 git clone https://github.com/OgyCan8163/ogy-site.git
 cd ogy-site
 npm install
-cp .env.example .env        # then paste your key into OPENROUTER_API_KEY
+cp .env.example .env        # paste your key into OPENROUTER_API_KEY (DATABASE_URL is optional)
 npm run dev
 ```
 
