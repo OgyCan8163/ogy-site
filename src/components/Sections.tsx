@@ -1,5 +1,6 @@
 import {
   about,
+  assistant,
   certifications,
   education,
   journey,
@@ -396,7 +397,12 @@ export function Footer() {
         <span>
           © 2026 {profile.name} <span className="text-acid">/</span> All rights reserved
         </span>
-        <span>Built with Next.js · {profile.location}</span>
+        <span>
+          Built with Next.js · {profile.location} ·{" "}
+          <Link href="/nellie" className="transition-colors hover:text-acid">
+            {assistant.name} stats
+          </Link>
+        </span>
         <a href="#top" className="transition-colors hover:text-acid">
           Back to top ↑
         </a>

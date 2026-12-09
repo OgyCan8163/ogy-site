@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { assistant, profile } from "@/lib/content";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -80,9 +81,11 @@ export function TwinChat() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  // Random id for this chat session, so the stats page can count conversations (not people).
+  const conversationRef = useRef<string | null>(null);
 
   const send = useCallback(
-    async (text: string) => {
+    async (text: string, source: "typed" | "suggestion" = "typed") => {
       const question = text.trim();
       if (!question || busy) return;
       setError(null);
@@ -97,7 +100,15 @@ export function TwinChat() {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history }),
+          body: JSON.stringify({
+            messages: history,
+            meta: {
+              conversationId: (conversationRef.current ??= crypto.randomUUID()),
+              turnIndex: history.filter((m) => m.role === "user").length,
+              source,
+              page: window.location.pathname,
+            },
+          }),
           signal: controller.signal,
         });
         if (!res.ok || !res.body) {
@@ -153,6 +164,7 @@ export function TwinChat() {
 
   const reset = () => {
     abortRef.current?.abort();
+    conversationRef.current = null;
     setMessages([]);
     setError(null);
     setBusy(false);
@@ -248,7 +260,7 @@ export function TwinChat() {
                   <li key={s}>
                     <button
                       type="button"
-                      onClick={() => send(s)}
+                      onClick={() => send(s, "suggestion")}
                       className="group flex w-full items-center justify-between gap-3 border border-line px-3.5 py-2.5 text-left text-sm text-fg/85 transition-colors hover:border-acid/50 hover:bg-acid-dim hover:text-fg"
                     >
                       {s}
@@ -340,6 +352,10 @@ export function TwinChat() {
           </div>
           <p className="mt-2 px-1 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.14em] text-dim">
             An AI {assistant.name}, built from {profile.firstName}&apos;s career history. It can make mistakes.
+            Questions are logged anonymously to improve answers.{" "}
+            <Link href="/nellie" className="text-muted underline underline-offset-2 hover:text-acid">
+              See the stats
+            </Link>
           </p>
         </form>
       </section>
