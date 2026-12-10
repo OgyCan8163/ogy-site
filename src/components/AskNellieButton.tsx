@@ -8,7 +8,7 @@ export function AskNellieButton({ label = `Ask ${assistant.name}` }: { label?: s
     <button
       type="button"
       onClick={() => openTwinChat()}
-      className="inline-flex items-center gap-3 bg-acid px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em] text-on-acid transition-transform hover:-translate-y-0.5"
+      className="inline-flex items-center gap-3 rounded-full bg-fg px-6 py-3 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
     >
       {label} <span aria-hidden>→</span>
     </button>

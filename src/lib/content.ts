@@ -14,8 +14,9 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/ocangoz",
   headline: "Analytics Engineer · Data & AI Products",
   tagline: "End-to-end data & AI products for ad tech.",
+  // Home page greeting, written in Ogy's voice.
   intro:
-    "Nearly nine years in analytics and data, most recently owning the ad revenue reporting stack at Warner Bros. Discovery. I build data and AI products end to end, from statistical model and pipeline to dashboard, automated delivery and adoption, and I use AI tools to build them faster.",
+    "I'm an analytics engineer who builds data and AI products end to end. For almost seven years I owned the ad revenue reporting stack for HBO Max, CNN and other brands at Warner Bros. Discovery. I'm now open to new roles.",
 };
 
 // The chat assistant shown on every page (see src/lib/twin.ts for its instructions).
@@ -43,23 +44,23 @@ export const about = {
   lead: "I build data and AI products end to end, and I use AI tools to build them faster.",
   body: [
     "For almost seven years I owned the reporting stack behind Warner Bros. Discovery's digital video ad revenue: Snowflake and Databricks pipelines, the Looker semantic layer, and the dashboards Ad Sales, Finance, Yield and leadership used every day across HBO Max, CNN, TNT, Bleacher Report and more.",
-    "In my last two years the work became products: an anomaly detection system that four teams adopted and that caught issues other monitoring missed, an automated daily Ad Health newsletter, and the Ad Sales side of the organization's first RAG assistant. I work AI-first, with Claude Code, Cursor and Databricks Assistant, and I keep the guardrails (freshness gates, parity checks, smoke tests) that make what I ship trustworthy.",
+    "In my last two years I focused on building data products: an anomaly detection system that four teams adopted and that caught issues other monitoring missed, an automated daily Ad Health newsletter, and the Ad Sales side of the organization's first RAG assistant. I use AI development tools (Claude Code, Cursor and Databricks Assistant) day to day, alongside data quality checks such as freshness gates, parity checks and smoke tests.",
   ],
   pillars: [
     {
       code: "01",
       title: "End-to-end products",
-      text: "From statistical model and pipeline to dashboard, automated delivery and adoption. Built for the people who use them every day.",
+      text: "From statistical model and pipeline to dashboard, automated delivery and stakeholder adoption.",
     },
     {
       code: "02",
-      title: "Pipelines that fail loudly",
-      text: "Snowflake, Databricks and Airflow with freshness gates, idempotent loads, parity checks and smoke tests, so bad data never reaches a dashboard quietly.",
+      title: "Reliable data pipelines",
+      text: "Snowflake, Databricks and Airflow with freshness gates, idempotent loads, parity checks and smoke tests, so incomplete or late data is caught before it reaches reporting.",
     },
     {
       code: "03",
-      title: "AI-first building",
-      text: "Claude Code to plan and prototype, Cursor for production code, Databricks Assistant for model code, and RAG with MCP for assistants grounded in real docs.",
+      title: "AI-assisted development",
+      text: "Claude Code for planning and prototyping, Cursor for production code, Databricks Assistant for model code, and RAG with MCP for document-grounded assistants.",
     },
   ],
 };
@@ -89,11 +90,6 @@ export const stack = [
     group: "Statistics & Quality",
     items: ["Anomaly detection", "Modified Z-scores", "Forecasting (Prophet)", "Incrementality", "Data observability"],
   },
-];
-
-export const marquee = [
-  "Snowflake", "Databricks", "PySpark", "Airflow", "LookML", "FreeWheel", "Google Ad Manager",
-  "Claude Code", "Cursor", "RAG", "MCP", "Anomaly Detection", "Python", "AWS",
 ];
 
 export type Role = {
@@ -188,6 +184,36 @@ export const certifications = [
 ];
 
 export const languages = ["English", "Turkish"];
+
+// ---------- Side projects ----------
+// Things Ogy builds outside of work. Shown on the home page ("What I'm building") and at /projects,
+// and Nellie knows about them. To add one, add an entry here (see docs/adding-a-project.md).
+//   status: "live" (people can use it), "building" (in progress) or "idea" (planned)
+//   url:    a page on this site ("/nellie") or the app's own address ("https://name.oguzcangoz.com")
+export type SideProject = {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status: "live" | "building" | "idea";
+  url?: string;
+  repo?: string;
+  tags: string[];
+};
+
+export const sideProjects: SideProject[] = [
+  {
+    slug: "nellie",
+    name: "Nellie",
+    tagline: "An AI version of my dog that answers questions about my work.",
+    description:
+      "A chatbot on this site, grounded in my career history, with a public live dashboard of what people ask her.",
+    status: "live",
+    url: "/nellie",
+    repo: "https://github.com/OgyCan8163/ogy-site",
+    tags: ["Next.js", "LLMs", "Postgres"],
+  },
+];
 
 export type Project = {
   slug: string;

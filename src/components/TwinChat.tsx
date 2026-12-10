@@ -181,13 +181,13 @@ export function TwinChat() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="twin-chat"
-        className={`group fixed bottom-5 right-5 z-[70] flex items-center gap-3 border border-line-strong bg-ink-2/90 py-3 pl-4 pr-5 font-mono text-[11px] uppercase tracking-[0.18em] text-fg shadow-[0_10px_40px_rgb(0_0_0/0.45)] backdrop-blur-xl transition-all hover:border-acid sm:bottom-6 sm:right-6 ${
+        className={`group fixed bottom-5 right-5 z-[70] flex items-center gap-3 rounded-full border border-line bg-card py-2 pl-2 pr-5 text-sm font-medium text-fg shadow-[0_14px_40px_-12px_rgb(36_56_45/0.35)] transition-all hover:-translate-y-0.5 sm:bottom-6 sm:right-6 ${
           open ? "pointer-events-none translate-y-2 opacity-0" : "opacity-100"
         }`}
       >
         <span className="relative">
           <Avatar size={30} />
-          <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-ink-2 bg-acid animate-pulse-dot" />
+          <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-card bg-acid animate-pulse-dot" />
         </span>
         <span>
           Ask <span className="text-acid">{assistant.name}</span>
@@ -200,20 +200,17 @@ export function TwinChat() {
         role="dialog"
         aria-label={`Chat with ${assistant.name}, ${assistant.description}`}
         inert={!open}
-        className={`fixed inset-x-3 bottom-3 z-[70] flex max-h-[min(640px,calc(100dvh-1.5rem))] flex-col border border-line-strong bg-ink-2/95 shadow-[0_24px_80px_rgb(0_0_0/0.55)] backdrop-blur-xl transition-all duration-300 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[420px] ${
+        className={`fixed inset-x-3 bottom-3 z-[70] flex max-h-[min(640px,calc(100dvh-1.5rem))] flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-[0_30px_80px_-20px_rgb(36_56_45/0.4)] transition-all duration-300 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[420px] ${
           open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
-        <span className="absolute -left-px -top-px size-3 border-l border-t border-acid" />
-        <span className="absolute -bottom-px -right-px size-3 border-b border-r border-acid" />
-
         {/* Header */}
-        <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3.5">
+        <header className="flex items-center justify-between gap-3 border-b border-line bg-sage/60 px-4 py-3.5">
           <div className="flex items-center gap-3">
             <Avatar size={40} />
             <div>
-              <p className="text-sm font-medium tracking-tight">{assistant.name}</p>
-              <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+              <p className="font-serif text-lg leading-tight tracking-tight">{assistant.name}</p>
+              <p className="flex items-center gap-1.5 text-xs text-muted">
                 <span className="size-1.5 rounded-full bg-acid animate-pulse-dot" />
                 {assistant.description} · AI
               </p>
@@ -224,7 +221,7 @@ export function TwinChat() {
               <button
                 type="button"
                 onClick={reset}
-                className="px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-dim transition-colors hover:text-fg"
+                className="px-2 py-1.5 text-xs text-dim transition-colors hover:text-fg"
               >
                 Reset
               </button>
@@ -254,14 +251,14 @@ export function TwinChat() {
                   anything about my human&apos;s experience, projects and skills.
                 </p>
               </div>
-              <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">Try asking</p>
+              <p className="mt-5 text-xs text-dim">Try asking</p>
               <ul className="mt-3 space-y-2">
                 {assistant.suggestions.map((s) => (
                   <li key={s}>
                     <button
                       type="button"
                       onClick={() => send(s, "suggestion")}
-                      className="group flex w-full items-center justify-between gap-3 border border-line px-3.5 py-2.5 text-left text-sm text-fg/85 transition-colors hover:border-acid/50 hover:bg-acid-dim hover:text-fg"
+                      className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-line px-3.5 py-2.5 text-left text-sm text-fg/85 transition-colors hover:border-acid/40 hover:bg-sage/60 hover:text-fg"
                     >
                       {s}
                       <span className="text-dim transition-colors group-hover:text-acid">→</span>
@@ -275,13 +272,13 @@ export function TwinChat() {
               {messages.map((m, i) =>
                 m.role === "user" ? (
                   <li key={i} className="flex justify-end">
-                    <p className="max-w-[85%] whitespace-pre-wrap border border-acid/25 bg-acid-dim px-3.5 py-2.5 text-sm leading-relaxed text-fg">
+                    <p className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-fg px-3.5 py-2.5 text-sm leading-relaxed text-ink">
                       {m.content}
                     </p>
                   </li>
                 ) : (
                   <li key={i} className="max-w-[95%]">
-                    <p className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+                    <p className="mb-2 flex items-center gap-2 text-xs text-dim">
                       <Avatar size={20} className="ring-line-strong" />
                       {assistant.name}
                     </p>
@@ -311,7 +308,7 @@ export function TwinChat() {
             </ol>
           )}
           {error && (
-            <p role="alert" className="mt-4 border border-line-strong px-3.5 py-2.5 text-sm text-muted">
+            <p role="alert" className="mt-4 rounded-2xl bg-sun/25 px-3.5 py-2.5 text-sm text-fg/85">
               {error}
             </p>
           )}
@@ -325,7 +322,7 @@ export function TwinChat() {
           }}
           className="border-t border-line p-3"
         >
-          <div className="flex items-end gap-2 border border-line-strong bg-ink px-3 py-2 transition-colors focus-within:border-acid/60">
+          <div className="flex items-end gap-2 rounded-2xl border border-line-strong bg-ink px-3 py-2 transition-colors focus-within:border-acid/60">
             <textarea
               ref={inputRef}
               value={input}
@@ -345,12 +342,12 @@ export function TwinChat() {
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send"
-              className="grid size-8 shrink-0 place-items-center bg-acid font-mono text-sm text-on-acid transition-opacity disabled:opacity-30"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-fg text-sm text-ink transition-opacity disabled:opacity-30"
             >
               ↑
             </button>
           </div>
-          <p className="mt-2 px-1 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.14em] text-dim">
+          <p className="mt-2 px-1 text-xs text-dim">
             An AI {assistant.name}, built from {profile.firstName}&apos;s career history. It can make mistakes.
             Questions are logged anonymously to improve answers.{" "}
             <Link href="/nellie" className="text-muted underline underline-offset-2 hover:text-acid">

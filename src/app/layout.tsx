@@ -1,37 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import "./globals.css";
 import { TwinChat } from "@/components/TwinChat";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+// Soft, friendly serif for headings.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
 });
 
 export const metadata: Metadata = {
   title: "Ogy Cangoz | Analytics Engineer · Data & AI Products",
   description:
-    "Senior Analytics Engineer, most recently at Warner Bros. Discovery. Building AI-powered analytics, scalable data platforms and trusted decision-support systems.",
+    "Ogy Cangoz, Senior Analytics Engineer, most recently at Warner Bros. Discovery. Building data and AI products end to end. Includes case studies, side projects and Nellie, an AI assistant that answers questions about my work.",
   openGraph: {
     title: "Ogy Cangoz | Analytics Engineer · Data & AI Products",
-    description: "Building AI-powered analytics that scale.",
+    description: "Analytics engineering, data and AI products, case studies and side projects.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080a",
+  themeColor: "#f5f2ea",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
+      className={`${geistSans.variable} ${fraunces.variable} antialiased`}
     >
       <body className="grain min-h-full bg-ink text-fg">
         {children}

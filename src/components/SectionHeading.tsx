@@ -1,39 +1,32 @@
 import { Reveal } from "./Reveal";
 
 export function SectionHeading({
-  index,
   kicker,
   title,
   accent,
   aside,
 }: {
-  index: string;
-  kicker: string;
+  kicker?: string;
   title: string;
   accent?: string;
   aside?: React.ReactNode;
 }) {
   return (
-    <div className="grid gap-8 border-b border-line pb-12 lg:grid-cols-12">
-      <Reveal className="lg:col-span-3">
-        <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
-          <span className="text-acid">[{index}]</span>
-          {kicker}
-        </p>
-      </Reveal>
-      <Reveal delay={80} className="lg:col-span-6">
-        <h2 className="text-[clamp(2.4rem,5.5vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+    <div className="grid items-end gap-6 lg:grid-cols-12">
+      <Reveal className="lg:col-span-8">
+        {kicker && <p className="mb-2 text-sm font-medium text-acid">{kicker}</p>}
+        <h2 className="font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">
           {title}
           {accent && (
             <>
               {" "}
-              <em className="font-serif font-normal italic tracking-[-0.02em] text-acid">{accent}</em>
+              <em className="italic text-acid">{accent}</em>
             </>
           )}
         </h2>
       </Reveal>
       {aside && (
-        <Reveal delay={160} className="self-end text-sm leading-relaxed text-muted lg:col-span-3">
+        <Reveal delay={120} className="text-base leading-relaxed text-muted lg:col-span-4">
           {aside}
         </Reveal>
       )}

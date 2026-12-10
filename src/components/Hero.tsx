@@ -1,132 +1,82 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import { assistant, profile } from "@/lib/content";
-import { Scramble } from "./Motion";
 import { openTwinChat } from "./TwinChat";
-import { Pipeline } from "./Pipeline";
-
-const meta = [
-  { k: "Seeking", v: "New roles" },
-  { k: "Previously", v: profile.previousCompany },
-  { k: "Base", v: profile.location },
-  { k: "Focus", v: "AI · Ad Tech · Data Platforms" },
-];
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-
-  const onMove = (e: React.PointerEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-
   return (
-    <section
-      id="top"
-      ref={ref}
-      onPointerMove={onMove}
-      className="relative isolate overflow-hidden border-b border-line pt-16"
-      style={{ "--mx": "70%", "--my": "30%" } as React.CSSProperties}
-    >
-      {/* grid + spotlight */}
-      <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-32">
+      {/* soft sage glow */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 transition-opacity"
-        style={{
-          background:
-            "radial-gradient(520px circle at var(--mx) var(--my), rgb(var(--accent-rgb) / 0.09), transparent 60%)",
-        }}
+        aria-hidden
+        className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[560px] rounded-full bg-sage opacity-70 blur-3xl"
       />
-
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* status bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          <span className="flex items-center gap-2.5">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pb-24">
+        <div className="lg:col-span-7">
+          <p className="inline-flex items-center gap-2 rounded-full bg-sage px-3.5 py-1.5 text-sm text-acid">
             <span className="size-1.5 rounded-full bg-acid animate-pulse-dot" />
             {profile.status}
-          </span>
-          <span className="hidden sm:block">Portfolio / v1.0 / 2026</span>
+          </p>
+          <h1 className="mt-6 font-serif text-[clamp(3rem,7vw,5.25rem)] leading-[1.02] tracking-tight">
+            Hey, I&apos;m <span className="squiggle">{profile.firstName}</span>.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg/85 sm:text-xl">
+            {profile.intro}
+          </p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+            Have a question about my work? Ask {assistant.name}, an AI assistant built from my career history.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => openTwinChat()}
+              className="group inline-flex items-center gap-3 rounded-full bg-fg py-2 pl-2 pr-6 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
+            >
+              <Image
+                src={assistant.avatar}
+                alt=""
+                width={32}
+                height={32}
+                className="size-8 rounded-full object-cover"
+              />
+              Ask {assistant.name}
+            </button>
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium transition-colors hover:bg-sage"
+            >
+              See my work
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="px-3 py-3 text-sm font-medium text-acid underline-offset-4 hover:underline"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
 
-        <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-acid">
-              <Scramble text="Analytics Engineering · Data & AI Products" />
-            </p>
-            <h1 className="mt-6 text-[clamp(3.6rem,11vw,9.5rem)] font-semibold leading-[0.86] tracking-[-0.055em]">
-              <span className="block">{profile.firstName}</span>
-              <span className="block">
-                {profile.lastName}
-                <span className="text-acid">.</span>
-              </span>
-            </h1>
-            <p className="mt-10 max-w-xl text-2xl leading-snug tracking-tight text-fg/90 sm:text-[1.75rem]">
-              Building <em className="font-serif text-[1.15em] font-normal italic text-acid">AI-powered</em>{" "}
-              analytics that scale.
-            </p>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted">{profile.intro}</p>
-
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href="#journey"
-                className="group inline-flex items-center gap-3 bg-acid px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-on-acid transition-transform hover:-translate-y-0.5"
-              >
-                View my journey
-                <span className="transition-transform group-hover:translate-x-1">→</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => openTwinChat()}
-                className="group inline-flex items-center gap-3 border border-acid/40 bg-acid-dim py-2.5 pl-3 pr-6 font-mono text-xs uppercase tracking-[0.16em] text-acid transition-colors hover:border-acid"
-              >
-                <Image src={assistant.avatar} alt="" width={22} height={22} className="size-[22px] rounded-full object-cover" />
-                Ask {assistant.name}, my dog
-              </button>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-3 border border-line-strong px-6 py-3.5 font-mono text-xs uppercase tracking-[0.16em] transition-colors hover:border-fg"
-              >
-                LinkedIn ↗
-              </a>
+        <div className="lg:col-span-5">
+          <figure className="relative mx-auto max-w-sm lg:max-w-none">
+            <div className="overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] border-[6px] border-card shadow-[0_30px_60px_-30px_rgb(36_56_45/0.45)]">
+              <Image
+                src="/ogy-nellie.jpg"
+                alt={`${profile.firstName} crouching on a park path next to ${assistant.name}, a smiling golden retriever`}
+                width={768}
+                height={1024}
+                priority
+                sizes="(min-width: 1024px) 420px, 90vw"
+                className="aspect-[4/5] w-full object-cover object-[50%_45%]"
+              />
             </div>
-          </div>
-
-          <div className="lg:col-span-5 lg:pl-6">
-            <div className="relative border border-line bg-ink-2/80 backdrop-blur">
-              <div className="flex items-center justify-between border-b border-line px-4 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
-                <span className="flex gap-1.5">
-                  <span className="size-2 bg-line-strong" />
-                  <span className="size-2 bg-line-strong" />
-                  <span className="size-2 bg-acid" />
-                </span>
-                <span>pipeline.live</span>
-              </div>
-              <div className="px-3 py-6 sm:px-5">
-                <Pipeline />
-              </div>
-              <dl className="grid grid-cols-2 border-t border-line">
-                {meta.map((m, i) => (
-                  <div
-                    key={m.k}
-                    className={`px-4 py-4 ${i % 2 === 0 ? "border-r border-line" : ""} ${i < 2 ? "border-b border-line" : ""}`}
-                  >
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">{m.k}</dt>
-                    <dd className="mt-1.5 text-sm leading-snug text-fg/90">{m.v}</dd>
-                  </div>
-                ))}
-              </dl>
-              {/* corner ticks */}
-              <span className="absolute -left-px -top-px size-3 border-l border-t border-acid" />
-              <span className="absolute -bottom-px -right-px size-3 border-b border-r border-acid" />
-            </div>
-          </div>
+            <figcaption className="absolute -bottom-5 left-4 right-4 rounded-2xl bg-card px-4 py-3 text-sm leading-snug text-muted shadow-[0_12px_30px_-12px_rgb(36_56_45/0.3)] sm:left-auto sm:right-[-1rem] sm:max-w-[15rem]">
+              Me and {assistant.name}, my golden retriever.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@
 // Main source: career-doc.ts (a public-safe edit of Ogy's Master Career Document).
 // Roles before Warner Bros. Discovery, education, certifications and contact details come from content.ts.
 import { careerDoc } from "./career-doc";
-import { certifications, education, journey, languages, origins, profile } from "./content";
+import { certifications, education, journey, languages, origins, profile, sideProjects } from "./content";
 
 function careerBrief(): string {
   const roles = journey
@@ -23,7 +23,12 @@ ${origins.map((o) => `${o.title}, ${o.company} (${o.years})`).join("; ")}
 ${education.degree}, ${education.school} (${education.years})
 
 ## Certifications & development
-${certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}`;
+${certifications.map((c) => `${c.name} (${c.issuer})`).join("; ")}
+
+## Side projects (listed at /projects)
+${sideProjects
+  .map((p) => `- ${p.name} (${p.status === "idea" ? "planned" : p.status}): ${p.tagline} ${p.description}`)
+  .join("\n")}`;
 }
 
 export function buildSystemPrompt(): string {
