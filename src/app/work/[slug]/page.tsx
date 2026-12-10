@@ -107,7 +107,7 @@ export default async function CaseStudy({ params }: Props) {
             </ul>
 
             <Reveal className="lg:col-span-3">
-              <h2 className="font-serif text-2xl tracking-tight">What changed</h2>
+              <h2 className="font-serif text-2xl tracking-tight">Results</h2>
             </Reveal>
             <div className="grid gap-3 sm:grid-cols-2 lg:col-span-9">
               {p.impact.map((b, i) => (

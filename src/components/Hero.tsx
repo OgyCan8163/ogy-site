@@ -25,7 +25,7 @@ export function Hero() {
             {profile.intro}
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
-            Got a question about my work? Ask {assistant.name}, my golden retriever. Well, an AI version of her.
+            Have a question about my work? Ask {assistant.name}, an AI assistant built from my career history.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -74,8 +74,7 @@ export function Hero() {
               />
             </div>
             <figcaption className="absolute -bottom-5 left-4 right-4 rounded-2xl bg-card px-4 py-3 text-sm leading-snug text-muted shadow-[0_12px_30px_-12px_rgb(36_56_45/0.3)] sm:left-auto sm:right-[-1rem] sm:max-w-[15rem]">
-              <span className="font-medium text-fg">That&apos;s {assistant.name}</span> on the right. She knows my
-              whole career history.
+              Me and {assistant.name}, my golden retriever.
             </figcaption>
           </figure>
         </div>

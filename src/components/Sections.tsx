@@ -57,7 +57,7 @@ export function About() {
   return (
     <section id="about" className="py-24 sm:py-28">
       <div className={wrap}>
-        <SectionHeading kicker="About" title="Data is only useful when people" accent="trust it." />
+        <SectionHeading title="About me" />
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-8">
@@ -84,10 +84,6 @@ export function About() {
                 <dt className="text-dim">Languages</dt>
                 <dd className="mt-1 text-fg">{languages.join(" and ")}</dd>
               </div>
-              <div>
-                <dt className="text-dim">Best friend</dt>
-                <dd className="mt-1 text-fg">{assistant.name}, a golden retriever</dd>
-              </div>
             </dl>
           </Reveal>
         </div>
@@ -113,10 +109,8 @@ export function Work() {
     <section id="work" className="bg-ink-2 py-24 sm:py-28">
       <div className={wrap}>
         <SectionHeading
-          kicker="Work"
-          title="Things I built at"
-          accent="Warner Bros. Discovery."
-          aside="Case studies from the ad tech and data work I did for almost seven years. Pick one to read the full story."
+          title="Selected work"
+          aside="Case studies from my work in ad tech and data at Warner Bros. Discovery."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {projects.map((p, i) => (
@@ -157,10 +151,7 @@ export function Stack() {
     <section id="stack" className="py-24 sm:py-28">
       <div className={wrap}>
         <SectionHeading
-          kicker="Toolbox"
-          title="What I work"
-          accent="with."
-          aside="The tools and practices behind the work, from pipelines to AI assistants."
+          title="Skills and tools"
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stack.map((g, i) => (
@@ -186,10 +177,7 @@ export function Journey() {
     <section id="journey" className="bg-ink-2 py-24 sm:py-28">
       <div className={wrap}>
         <SectionHeading
-          kicker="Journey"
-          title="From the dish pit to"
-          accent="data and AI."
-          aside="Every job taught me something. The through-line: curiosity, care, and building things that work."
+          title="Experience"
         />
 
         <ol className="mt-12 space-y-4">
@@ -244,7 +232,7 @@ export function Journey() {
             </ul>
           </Reveal>
           <Reveal delay={100} className="rounded-3xl border border-line bg-card p-7 lg:col-span-7">
-            <p className="text-sm font-medium text-acid">Where the work ethic came from</p>
+            <p className="text-sm font-medium text-acid">Earlier roles</p>
             <ul className="mt-4 divide-y divide-line">
               {origins.map((o) => (
                 <li key={o.company} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
@@ -267,12 +255,11 @@ export function Contact() {
     <section id="contact" className="py-24 sm:py-28">
       <div className={wrap}>
         <Reveal className="rounded-[2.5rem] bg-fg px-7 py-14 text-ink sm:px-14 sm:py-20">
-          <p className="text-sm font-medium text-sun">Say hi</p>
-          <h2 className="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight sm:text-6xl">
-            Want to build something <em className="italic text-sun">together?</em>
+          <h2 className="max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight sm:text-6xl">
+            Get in touch
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/75">
-            I&apos;m open to new roles and always happy to talk data, AI or dogs. The fastest way to reach me is email.
+            I&apos;m open to new roles in analytics engineering and data and AI products. Email is the best way to reach me.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a

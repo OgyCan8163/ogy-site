@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 const groups: { status: SideProject["status"]; title: string; note: string }[] = [
-  { status: "live", title: "Live", note: "Up and running. Go try them." },
-  { status: "building", title: "Building", note: "In progress right now." },
-  { status: "idea", title: "On the list", note: "Ideas I plan to build next." },
+  { status: "live", title: "Live", note: "Available to use now." },
+  { status: "building", title: "In progress", note: "Currently in development." },
+  { status: "idea", title: "Planned", note: "Projects I plan to build." },
 ];
 
 export default function ProjectsPage() {
@@ -23,9 +23,8 @@ export default function ProjectsPage() {
       <main className="pt-28 sm:pt-32">
         <section className="mx-auto max-w-6xl px-6 lg:px-10">
           <Reveal>
-            <p className="text-sm font-medium text-acid">Projects</p>
-            <h1 className="mt-3 max-w-3xl font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-              Things I&apos;m building <em className="italic text-acid">on the side.</em>
+            <h1 className="max-w-3xl font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">
+              Side projects
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
               Small apps and experiments, mostly around data and AI. Each one lives in its own repo and, once

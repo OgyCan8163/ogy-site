@@ -15,10 +15,10 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: "Ogy Cangoz | Analytics Engineer · Data & AI Products",
   description:
-    "Hey, I'm Ogy. I build data and AI products end to end, most recently as a Senior Analytics Engineer at Warner Bros. Discovery. Say hi to Nellie, my dog, who answers questions about my work.",
+    "Ogy Cangoz, Senior Analytics Engineer, most recently at Warner Bros. Discovery. Building data and AI products end to end. Includes case studies, side projects and Nellie, an AI assistant that answers questions about my work.",
   openGraph: {
     title: "Ogy Cangoz | Analytics Engineer · Data & AI Products",
-    description: "Data and AI products, side projects, and a dog named Nellie.",
+    description: "Analytics engineering, data and AI products, case studies and side projects.",
     type: "website",
   },
 };

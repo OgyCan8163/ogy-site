@@ -8,7 +8,7 @@ const links = [
   { href: "/#about", label: "About" },
   { href: "/#work", label: "Work" },
   { href: "/projects", label: "Projects" },
-  { href: "/#journey", label: "Journey" },
+  { href: "/#journey", label: "Experience" },
 ];
 
 export function Nav() {
@@ -51,7 +51,7 @@ export function Nav() {
             href="/#contact"
             className="hidden rounded-full bg-fg px-5 py-2 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 sm:block"
           >
-            Say hi
+            Contact
           </Link>
           <button
             type="button"
@@ -75,7 +75,7 @@ export function Nav() {
       {open && (
         <div className="md:hidden">
           <ul className="mx-auto max-w-6xl px-6 pb-6">
-            {[...links, { href: "/#contact", label: "Say hi" }].map((l) => (
+            {[...links, { href: "/#contact", label: "Contact" }].map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

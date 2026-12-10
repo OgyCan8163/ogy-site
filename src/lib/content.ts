@@ -16,7 +16,7 @@ export const profile = {
   tagline: "End-to-end data & AI products for ad tech.",
   // Home page greeting, written in Ogy's voice.
   intro:
-    "I build data and AI products, the kind people actually use. For almost seven years I owned the ad revenue data behind HBO Max, CNN and more at Warner Bros. Discovery. Now I'm building things on the side, and looking for what's next.",
+    "I'm an analytics engineer who builds data and AI products end to end. For almost seven years I owned the ad revenue reporting stack for HBO Max, CNN and other brands at Warner Bros. Discovery. I'm now open to new roles.",
 };
 
 // The chat assistant shown on every page (see src/lib/twin.ts for its instructions).
@@ -44,23 +44,23 @@ export const about = {
   lead: "I build data and AI products end to end, and I use AI tools to build them faster.",
   body: [
     "For almost seven years I owned the reporting stack behind Warner Bros. Discovery's digital video ad revenue: Snowflake and Databricks pipelines, the Looker semantic layer, and the dashboards Ad Sales, Finance, Yield and leadership used every day across HBO Max, CNN, TNT, Bleacher Report and more.",
-    "In my last two years the work became products: an anomaly detection system that four teams adopted and that caught issues other monitoring missed, an automated daily Ad Health newsletter, and the Ad Sales side of the organization's first RAG assistant. I work AI-first, with Claude Code, Cursor and Databricks Assistant, and I keep the guardrails (freshness gates, parity checks, smoke tests) that make what I ship trustworthy.",
+    "In my last two years I focused on building data products: an anomaly detection system that four teams adopted and that caught issues other monitoring missed, an automated daily Ad Health newsletter, and the Ad Sales side of the organization's first RAG assistant. I use AI development tools (Claude Code, Cursor and Databricks Assistant) day to day, alongside data quality checks such as freshness gates, parity checks and smoke tests.",
   ],
   pillars: [
     {
       code: "01",
       title: "End-to-end products",
-      text: "From statistical model and pipeline to dashboard, automated delivery and adoption. Built for the people who use them every day.",
+      text: "From statistical model and pipeline to dashboard, automated delivery and stakeholder adoption.",
     },
     {
       code: "02",
-      title: "Pipelines that fail loudly",
-      text: "Snowflake, Databricks and Airflow with freshness gates, idempotent loads, parity checks and smoke tests, so bad data never reaches a dashboard quietly.",
+      title: "Reliable data pipelines",
+      text: "Snowflake, Databricks and Airflow with freshness gates, idempotent loads, parity checks and smoke tests, so incomplete or late data is caught before it reaches reporting.",
     },
     {
       code: "03",
-      title: "AI-first building",
-      text: "Claude Code to plan and prototype, Cursor for production code, Databricks Assistant for model code, and RAG with MCP for assistants grounded in real docs.",
+      title: "AI-assisted development",
+      text: "Claude Code for planning and prototyping, Cursor for production code, Databricks Assistant for model code, and RAG with MCP for document-grounded assistants.",
     },
   ],
 };

@@ -6,7 +6,7 @@ export function SectionHeading({
   accent,
   aside,
 }: {
-  kicker: string;
+  kicker?: string;
   title: string;
   accent?: string;
   aside?: React.ReactNode;
@@ -14,8 +14,8 @@ export function SectionHeading({
   return (
     <div className="grid items-end gap-6 lg:grid-cols-12">
       <Reveal className="lg:col-span-8">
-        <p className="text-sm font-medium text-acid">{kicker}</p>
-        <h2 className="mt-2 font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">
+        {kicker && <p className="mb-2 text-sm font-medium text-acid">{kicker}</p>}
+        <h2 className="font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">
           {title}
           {accent && (
             <>

@@ -261,7 +261,7 @@ export default async function NelliePage() {
         </section>
 
         {!stats ? (
-          <EmptyState title="Stats are taking a nap." body="The analytics database isn't reachable right now. Please check back in a minute." />
+          <EmptyState title="Stats are unavailable." body="The analytics database isn't reachable right now. Please check back in a minute." />
         ) : stats.totals.questions === 0 ? (
           <EmptyState
             title="No questions yet."
