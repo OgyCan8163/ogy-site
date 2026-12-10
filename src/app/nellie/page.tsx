@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: `Live, anonymous stats on what visitors ask ${assistant.name}, the AI chat assistant on ${profile.firstName}'s site.`,
 };
 
-const wrap = "mx-auto max-w-7xl px-6 lg:px-10";
-const label = "font-mono text-[11px] uppercase tracking-[0.18em] text-muted";
+const wrap = "mx-auto max-w-6xl px-6 lg:px-10";
+const label = "text-sm text-muted";
 
 const fmt = (v: number) => v.toLocaleString("en-US");
 const pct = (part: number, whole: number) => (whole > 0 ? `${Math.round((part / whole) * 100)}%` : "–");
@@ -31,9 +31,9 @@ const nyTime = (iso: string) =>
 
 function SectionLabel({ code, children }: { code: string; children: React.ReactNode }) {
   return (
-    <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
-      <span className="text-acid">[{code}]</span> {children}
-    </p>
+    <h2 className="font-serif text-2xl tracking-tight" data-section={code}>
+      {children}
+    </h2>
   );
 }
 
@@ -45,16 +45,11 @@ function Kpis({ s }: { s: NellieStats }) {
     { value: fmt(s.totals.last7Days), label: "Last 7 days" },
   ];
   return (
-    <dl className={`${wrap} grid grid-cols-2 lg:grid-cols-4`}>
-      {items.map((m, i) => (
-        <div
-          key={m.label}
-          className={`flex flex-col-reverse py-10 pr-6 ${i % 2 === 1 ? "border-l border-line pl-6" : ""} ${
-            i >= 2 ? "border-t border-line lg:border-t-0" : ""
-          } ${i === 2 ? "lg:border-l lg:pl-6" : ""}`}
-        >
+    <dl className={`${wrap} grid grid-cols-2 gap-3 lg:grid-cols-4`}>
+      {items.map((m) => (
+        <div key={m.label} className="flex flex-col-reverse rounded-3xl bg-sage/70 p-6">
           <dt className={`mt-3 ${label}`}>{m.label}</dt>
-          <dd className="text-[clamp(2.2rem,4.5vw,3.75rem)] font-semibold leading-none tracking-[-0.05em]">
+          <dd className="font-serif text-[clamp(2.2rem,4.5vw,3.5rem)] leading-none tracking-tight">
             {m.value}
           </dd>
         </div>
@@ -83,13 +78,13 @@ function DailyChart({ daily }: { daily: NellieStats["daily"] }) {
             className="group relative flex h-full flex-1 items-end"
           >
             <div
-              className={`w-full transition-colors ${d.n > 0 ? "bg-acid/80 group-hover:bg-acid" : "bg-line"}`}
+              className={`w-full rounded-t-md transition-colors ${d.n > 0 ? "bg-acid/70 group-hover:bg-acid" : "bg-line"}`}
               style={{ height: d.n > 0 ? `${Math.max(4, (d.n / max) * 100)}%` : "2px" }}
             />
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+      <figcaption className="mt-3 flex justify-between text-xs text-dim">
         <span>{daily[0] && shortDay(daily[0].day)}</span>
         <span>Peak {max > 1 || total > 0 ? `${peak.n}/day` : "–"}</span>
         <span>Today</span>
@@ -106,10 +101,10 @@ function BarList({ rows }: { rows: { name: string; n: number }[] }) {
       {rows.map((r) => (
         <li key={r.name} className="grid grid-cols-[minmax(0,11rem)_1fr_auto] items-center gap-4 py-3.5 text-sm sm:grid-cols-[14rem_1fr_6rem]">
           <span className="truncate text-fg/90">{r.name}</span>
-          <span className="h-2 bg-line" aria-hidden>
-            <span className="block h-full bg-acid/80" style={{ width: `${(r.n / max) * 100}%` }} />
+          <span className="h-2 overflow-hidden rounded-full bg-line" aria-hidden>
+            <span className="block h-full rounded-full bg-acid/70" style={{ width: `${(r.n / max) * 100}%` }} />
           </span>
-          <span className="text-right font-mono text-xs tabular-nums text-muted">
+          <span className="text-right text-xs tabular-nums text-muted">
             {fmt(r.n)} <span className="text-dim">· {pct(r.n, total)}</span>
           </span>
         </li>
@@ -123,11 +118,11 @@ function Split({ suggestion, typed }: { suggestion: number; typed: number }) {
   const share = total > 0 ? (suggestion / total) * 100 : 0;
   return (
     <div>
-      <div className="flex h-3 overflow-hidden bg-line" role="img" aria-label={`${pct(suggestion, total)} from suggestion buttons, ${pct(typed, total)} typed`}>
+      <div className="flex h-3 overflow-hidden rounded-full bg-line" role="img" aria-label={`${pct(suggestion, total)} from suggestion buttons, ${pct(typed, total)} typed`}>
         <span className="bg-acid" style={{ width: `${share}%` }} />
         <span className="bg-fg/25" style={{ width: `${100 - share}%` }} />
       </div>
-      <div className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.16em]">
+      <div className="mt-3 flex justify-between text-sm">
         <span className="text-acid">Suggestion buttons · {pct(suggestion, total)}</span>
         <span className="text-muted">Typed · {pct(typed, total)}</span>
       </div>
@@ -138,7 +133,7 @@ function Split({ suggestion, typed }: { suggestion: number; typed: number }) {
 function Stat({ value, children }: { value: string; children: React.ReactNode }) {
   return (
     <div className="border-t border-line pt-5">
-      <p className="text-3xl font-semibold tracking-[-0.04em]">{value}</p>
+      <p className="font-serif text-3xl tracking-tight">{value}</p>
       <p className={`mt-2 ${label}`}>{children}</p>
     </div>
   );
@@ -149,11 +144,9 @@ function Dashboard({ s }: { s: NellieStats }) {
   const typed = t.questions - t.fromSuggestions;
   return (
     <>
-      <div className="border-b border-line bg-ink-2/60">
-        <Kpis s={s} />
-      </div>
+      <Kpis s={s} />
 
-      <section className="border-b border-line py-20 sm:py-24">
+      <section className="py-20 sm:py-24">
         <div className={`${wrap} grid gap-x-14 gap-y-20 lg:grid-cols-12`}>
           <div className="lg:col-span-3">
             <SectionLabel code="A">Activity</SectionLabel>
@@ -213,15 +206,17 @@ function Dashboard({ s }: { s: NellieStats }) {
 
 function EmptyState({ title, body, cta }: { title: string; body: string; cta?: boolean }) {
   return (
-    <section className="border-b border-line py-24">
-      <div className={`${wrap} max-w-3xl`}>
-        <p className="text-3xl font-semibold tracking-[-0.04em]">{title}</p>
-        <p className="mt-4 text-lg leading-relaxed text-muted">{body}</p>
-        {cta && (
-          <div className="mt-8">
-            <AskNellieButton label={`Ask ${assistant.name} the first question`} />
-          </div>
-        )}
+    <section className="py-12">
+      <div className={`${wrap}`}>
+        <div className="max-w-3xl rounded-3xl bg-sage/70 p-8 sm:p-10">
+          <p className="font-serif text-3xl tracking-tight">{title}</p>
+          <p className="mt-4 text-lg leading-relaxed text-muted">{body}</p>
+          {cta && (
+            <div className="mt-8">
+              <AskNellieButton label={`Ask ${assistant.name} the first question`} />
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -235,11 +230,14 @@ export default async function NelliePage() {
       <Nav />
       <AutoRefresh seconds={60} />
       <main>
-        <section className="relative isolate overflow-hidden border-b border-line pt-16">
-          <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]" />
+        <section className="relative overflow-hidden pt-28 sm:pt-32">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-40 -top-40 -z-10 size-[520px] rounded-full bg-sage opacity-70 blur-3xl"
+          />
           <div className={wrap}>
-            <div className={`flex flex-wrap items-center justify-between gap-4 border-b border-line py-5 ${label}`}>
-              <Link href="/" className="transition-colors hover:text-acid">
+            <div className={`flex flex-wrap items-center justify-between gap-4 ${label}`}>
+              <Link href="/" className="rounded-full border border-line-strong px-4 py-1.5 transition-colors hover:bg-sage">
                 ← Home
               </Link>
               {stats && (
@@ -249,12 +247,12 @@ export default async function NelliePage() {
                 </span>
               )}
             </div>
-            <div className="py-16 lg:py-24">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-acid">{assistant.name} analytics</p>
-              <h1 className="mt-6 max-w-5xl text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
-                What people ask <em className="font-serif font-normal italic tracking-[-0.02em] text-acid">{assistant.name}.</em>
+            <div className="py-14 lg:py-20">
+              <p className="text-sm font-medium text-acid">{assistant.name} analytics</p>
+              <h1 className="mt-4 max-w-4xl font-serif text-[clamp(2.8rem,6.5vw,5rem)] leading-[1.04] tracking-tight">
+                What people ask <em className="italic text-acid">{assistant.name}.</em>
               </h1>
-              <p className="mt-8 max-w-2xl text-xl leading-snug tracking-tight text-fg/85">
+              <p className="mt-6 max-w-2xl text-xl leading-relaxed text-fg/80">
                 Live, anonymous stats from the AI chat on this site, refreshed every minute.
                 {stats?.firstAt && <> Tracking since {nyTime(stats.firstAt).split(",")[0]}.</>}
               </p>

@@ -1,16 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
-import {
-  About,
-  Contact,
-  Credentials,
-  Footer,
-  Journey,
-  Stack,
-  Stats,
-  Ticker,
-  Work,
-} from "@/components/Sections";
+import { About, Contact, Footer, Journey, Stack, Stats, Work } from "@/components/Sections";
+import { BuildingStrip } from "@/components/SideProjects";
 
 export default function Home() {
   return (
@@ -18,13 +9,12 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Ticker />
         <Stats />
+        <BuildingStrip />
         <About />
+        <Work />
         <Stack />
         <Journey />
-        <Credentials />
-        <Work />
         <Contact />
       </main>
       <Footer />

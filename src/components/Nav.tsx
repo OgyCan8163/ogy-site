@@ -3,13 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { profile } from "@/lib/content";
-import { ScrollProgress } from "./Motion";
 
 const links = [
   { href: "/#about", label: "About" },
-  { href: "/#stack", label: "Stack" },
-  { href: "/#journey", label: "Journey" },
   { href: "/#work", label: "Work" },
+  { href: "/projects", label: "Projects" },
+  { href: "/#journey", label: "Journey" },
 ];
 
 export function Nav() {
@@ -26,49 +25,38 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open
-          ? "border-b border-line bg-ink/75 backdrop-blur-xl"
-          : "border-b border-transparent"
+        scrolled || open ? "bg-ink/85 shadow-[0_1px_0_rgb(var(--line-rgb)/0.08)] backdrop-blur-lg" : ""
       }`}
     >
-      <ScrollProgress />
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
-        <Link href="/#top" className="group flex items-center gap-3" aria-label="Home">
-          <span className="grid size-8 place-items-center border border-line-strong font-mono text-[11px] font-semibold tracking-tight transition-colors group-hover:border-acid group-hover:bg-acid group-hover:text-on-acid">
-            OC
-          </span>
-          <span className="hidden font-mono text-xs uppercase tracking-[0.2em] text-muted sm:block">
-            {profile.firstName}
-            <span className="text-acid">/</span>
-            {profile.lastName}
-          </span>
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-10">
+        <Link href="/" className="font-serif text-xl tracking-tight" aria-label="Home">
+          {profile.name}
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="group px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:text-fg"
+                className="rounded-full px-4 py-2 text-sm text-muted transition-colors hover:bg-sage hover:text-fg"
               >
-                <span className="text-dim transition-colors group-hover:text-acid">0{i + 1}</span>{" "}
                 {l.label}
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Link
             href="/#contact"
-            className="hidden border border-line-strong px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] transition-all hover:border-acid hover:bg-acid hover:text-on-acid sm:block"
+            className="hidden rounded-full bg-fg px-5 py-2 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 sm:block"
           >
-            Get in touch
+            Say hi
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-10 place-items-center border border-line-strong md:hidden"
+            className="grid size-10 place-items-center rounded-full border border-line-strong md:hidden"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
@@ -85,16 +73,15 @@ export function Nav() {
       </nav>
 
       {open && (
-        <div className="border-t border-line md:hidden">
-          <ul className="mx-auto max-w-7xl px-6 py-4">
-            {[...links, { href: "/#contact", label: "Contact" }].map((l, i) => (
+        <div className="md:hidden">
+          <ul className="mx-auto max-w-6xl px-6 pb-6">
+            {[...links, { href: "/#contact", label: "Say hi" }].map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 border-b border-line py-4 text-2xl font-medium tracking-tight last:border-0"
+                  className="block border-b border-line py-4 font-serif text-2xl tracking-tight last:border-0"
                 >
-                  <span className="font-mono text-xs text-acid">0{i + 1}</span>
                   {l.label}
                 </Link>
               </li>

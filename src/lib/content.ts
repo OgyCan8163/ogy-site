@@ -14,8 +14,9 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/ocangoz",
   headline: "Analytics Engineer · Data & AI Products",
   tagline: "End-to-end data & AI products for ad tech.",
+  // Home page greeting, written in Ogy's voice.
   intro:
-    "Nearly nine years in analytics and data, most recently owning the ad revenue reporting stack at Warner Bros. Discovery. I build data and AI products end to end, from statistical model and pipeline to dashboard, automated delivery and adoption, and I use AI tools to build them faster.",
+    "I build data and AI products, the kind people actually use. For almost seven years I owned the ad revenue data behind HBO Max, CNN and more at Warner Bros. Discovery. Now I'm building things on the side, and looking for what's next.",
 };
 
 // The chat assistant shown on every page (see src/lib/twin.ts for its instructions).
@@ -89,11 +90,6 @@ export const stack = [
     group: "Statistics & Quality",
     items: ["Anomaly detection", "Modified Z-scores", "Forecasting (Prophet)", "Incrementality", "Data observability"],
   },
-];
-
-export const marquee = [
-  "Snowflake", "Databricks", "PySpark", "Airflow", "LookML", "FreeWheel", "Google Ad Manager",
-  "Claude Code", "Cursor", "RAG", "MCP", "Anomaly Detection", "Python", "AWS",
 ];
 
 export type Role = {
@@ -188,6 +184,54 @@ export const certifications = [
 ];
 
 export const languages = ["English", "Turkish"];
+
+// ---------- Side projects ----------
+// Things Ogy builds outside of work. Shown on the home page ("What I'm building") and at /projects,
+// and Nellie knows about them. To add one, add an entry here (see docs/adding-a-project.md).
+//   status: "live" (people can use it), "building" (in progress) or "idea" (planned)
+//   url:    a page on this site ("/nellie") or the app's own address ("https://name.oguzcangoz.com")
+export type SideProject = {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status: "live" | "building" | "idea";
+  url?: string;
+  repo?: string;
+  tags: string[];
+};
+
+export const sideProjects: SideProject[] = [
+  {
+    slug: "nellie",
+    name: "Nellie",
+    tagline: "An AI version of my dog that answers questions about my work.",
+    description:
+      "A chatbot on this site, grounded in my career history, with a public live dashboard of what people ask her.",
+    status: "live",
+    url: "/nellie",
+    repo: "https://github.com/OgyCan8163/ogy-site",
+    tags: ["Next.js", "LLMs", "Postgres"],
+  },
+  {
+    slug: "anomaly-detector",
+    name: "Ad anomaly detector",
+    tagline: "Catching slow declines that single-day alerts miss.",
+    description:
+      "A public rebuild of my anomaly detection approach on synthetic ad-delivery data: robust Z-scores, streaks, a small dashboard and a daily summary.",
+    status: "idea",
+    tags: ["Python", "Statistics"],
+  },
+  {
+    slug: "docs-assistant",
+    name: "Docs assistant",
+    tagline: "A small assistant that answers from live docs through MCP.",
+    description:
+      "Retrieval from a docs folder through an MCP connector, with written guardrails and a cross-model comparison.",
+    status: "idea",
+    tags: ["RAG", "MCP"],
+  },
+];
 
 export type Project = {
   slug: string;

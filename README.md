@@ -2,7 +2,7 @@
 
 **Live at [oguzcangoz.com](https://www.oguzcangoz.com)**
 
-The personal site of **Ogy Cangoz**, Senior Analytics Engineer, most recently at Warner Bros. Discovery. It has a dark "enterprise meets edgy" design, six case studies, and **Nellie**: an AI version of my golden retriever who answers visitors' questions about my career.
+The personal site of **Ogy Cangoz**, Senior Analytics Engineer, most recently at Warner Bros. Discovery. It has a calm sage-and-cream design, six case studies, a home for side projects, and **Nellie**: an AI version of my golden retriever who answers visitors' questions about my career.
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
@@ -19,7 +19,7 @@ The personal site of **Ogy Cangoz**, Senior Analytics Engineer, most recently at
 - **Six case studies from one dynamic route.** `/work/[slug]` pre-renders each project as static HTML at build time.
 - **Content kept separate from code.** All copy lives in [`src/lib/content.ts`](src/lib/content.ts). To update the site, edit one file.
 - **Polished motion that respects accessibility.** Scroll reveals, count-up stats, a text "decode" effect and an animated SVG data pipeline. The reveals, count-ups and decode effect honor `prefers-reduced-motion`.
-- **Themeable design system.** Colors are CSS variables mapped into Tailwind. Five presets are included (noir, sage, dusk, sand, mist), and one attribute switches between them.
+- **Themeable design system.** Colors are CSS variables mapped into Tailwind. The live theme is sage and cream (Fraunces + Geist); the old presets (noir, sage, dusk, sand, mist) are still included, and one attribute switches between them.
 
 | Nellie answering a question | A case-study page |
 |---|---|
@@ -39,6 +39,10 @@ text appears live  ◀── plain-text stream ◀── SSE → text transform 
 2. [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts) is the only code that sees `OPENROUTER_API_KEY`. It turns OpenRouter's server-sent events into a plain text stream, closes as soon as the model signals it has finished, and cancels the upstream request if the visitor leaves.
 3. [`src/components/TwinChat.tsx`](src/components/TwinChat.tsx) reads the stream chunk by chunk to render the answer as it arrives. Any button on the page can open it through a small custom event.
 
+## Side projects
+
+Future apps are listed from one array, `sideProjects` in [`src/lib/content.ts`](src/lib/content.ts). Each entry shows up on the home page, on [/projects](https://www.oguzcangoz.com/projects) and in Nellie's knowledge. Every app gets its own repo and subdomain (like `name.oguzcangoz.com`). See [docs/adding-a-project.md](docs/adding-a-project.md) for the step-by-step checklist.
+
 ## Chat analytics
 
 Every question to Nellie is logged to Postgres (Neon) and summarized on a public, live dashboard at [/nellie](https://www.oguzcangoz.com/nellie).
@@ -56,7 +60,7 @@ Every question to Nellie is logged to Postgres (Neon) and summarized on a public
 | Framework | Next.js 16 (App Router, Turbopack, Cache Components) |
 | UI | React 19, TypeScript |
 | Styling | Tailwind CSS 4 with CSS-variable design tokens |
-| Fonts | Geist, Geist Mono, Instrument Serif (served by the site via `next/font`) |
+| Fonts | Fraunces and Geist (served by the site via `next/font`) |
 | AI | OpenRouter chat completions (`meta/muse-ember-1.1:free`), streamed |
 | Data | Postgres on Neon (`@neondatabase/serverless`), cached with `use cache` |
 | Linting | ESLint with `eslint-config-next` |
