@@ -213,24 +213,6 @@ export const sideProjects: SideProject[] = [
     repo: "https://github.com/OgyCan8163/ogy-site",
     tags: ["Next.js", "LLMs", "Postgres"],
   },
-  {
-    slug: "anomaly-detector",
-    name: "Ad anomaly detector",
-    tagline: "Catching slow declines that single-day alerts miss.",
-    description:
-      "A public rebuild of my anomaly detection approach on synthetic ad-delivery data: robust Z-scores, streaks, a small dashboard and a daily summary.",
-    status: "idea",
-    tags: ["Python", "Statistics"],
-  },
-  {
-    slug: "docs-assistant",
-    name: "Docs assistant",
-    tagline: "A small assistant that answers from live docs through MCP.",
-    description:
-      "Retrieval from a docs folder through an MCP connector, with written guardrails and a cross-model comparison.",
-    status: "idea",
-    tags: ["RAG", "MCP"],
-  },
 ];
 
 export type Project = {
