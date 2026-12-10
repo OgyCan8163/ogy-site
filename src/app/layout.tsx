@@ -13,11 +13,11 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Ogy Cangoz | Data Science & Analytics Engineer",
+  title: "Ogy Cangoz | Analytics Engineer · Data & AI Products",
   description:
     "Senior Analytics Engineer, most recently at Warner Bros. Discovery. Building AI-powered analytics, scalable data platforms and trusted decision-support systems.",
   openGraph: {
-    title: "Ogy Cangoz | Data Science & Analytics Engineer",
+    title: "Ogy Cangoz | Analytics Engineer · Data & AI Products",
     description: "Building AI-powered analytics that scale.",
     type: "website",
   },

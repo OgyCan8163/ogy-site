@@ -35,7 +35,7 @@ question + history  ── POST /api/chat ─▶ validate, cap, rate-limit
 text appears live  ◀── plain-text stream ◀── SSE → text transform  ◀── tokens ──┘
 ```
 
-1. [`src/lib/twin.ts`](src/lib/twin.ts) builds the system prompt: Nellie's persona and voice (she describes me in the third person), answer rules, boundaries, and a career brief generated from `content.ts`.
+1. [`src/lib/twin.ts`](src/lib/twin.ts) builds the system prompt: Nellie's persona and voice (she describes me in the third person), answer rules, boundaries, and a career brief: [`career-doc.ts`](src/lib/career-doc.ts), a public-safe edit of my master career document, plus roles, education and contact details from `content.ts`.
 2. [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts) is the only code that sees `OPENROUTER_API_KEY`. It turns OpenRouter's server-sent events into a plain text stream, closes as soon as the model signals it has finished, and cancels the upstream request if the visitor leaves.
 3. [`src/components/TwinChat.tsx`](src/components/TwinChat.tsx) reads the stream chunk by chunk to render the answer as it arrives. Any button on the page can open it through a small custom event.
 
@@ -94,13 +94,14 @@ src/
 │   └── api/chat/route.ts     # streaming chat endpoint
 ├── components/               # Hero, Pipeline, Sections, TwinChat, motion helpers
 └── lib/
+    ├── career-doc.ts         # Nellie's career brief (from my master career doc)
     ├── content.ts            # all site copy and data
     └── twin.ts               # Nellie's system prompt
 ```
 
 ## Customize
 
-- **Copy, stats, roles and projects:** edit [`src/lib/content.ts`](src/lib/content.ts). Nellie picks up the changes automatically.
+- **Copy, stats, roles and projects:** edit [`src/lib/content.ts`](src/lib/content.ts). Roles, education and contact details flow into Nellie automatically; her deeper project knowledge lives in [`src/lib/career-doc.ts`](src/lib/career-doc.ts).
 - **Theme:** add `data-theme="sand"` (or `sage`, `dusk`, `mist`) to the `<html>` tag in `src/app/layout.tsx`.
 - **Model:** change `MODEL` in `src/app/api/chat/route.ts` to any OpenRouter model.
 

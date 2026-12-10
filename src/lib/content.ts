@@ -12,10 +12,10 @@ export const profile = {
   location: "New York City Metro",
   email: "ocangoz2@gmail.com",
   linkedin: "https://www.linkedin.com/in/ocangoz",
-  headline: "Data Science & Analytics Engineer",
-  tagline: "AI-driven data products & ad tech systems.",
+  headline: "Analytics Engineer · Data & AI Products",
+  tagline: "End-to-end data & AI products for ad tech.",
   intro:
-    "Seven-plus years building AI-driven analytics products, scalable data platforms, experimentation frameworks and decision intelligence for high-volume ad tech, owning the work end to end from architecture to business outcome.",
+    "Nearly nine years in analytics and data, most recently owning the ad revenue reporting stack at Warner Bros. Discovery. I build data and AI products end to end, from statistical model and pipeline to dashboard, automated delivery and adoption, and I use AI tools to build them faster.",
 };
 
 // The chat assistant shown on every page (see src/lib/twin.ts for its instructions).
@@ -25,41 +25,41 @@ export const assistant = {
   description: "Ogy's golden retriever",
   suggestions: [
     "What did Ogy do at Warner Bros. Discovery?",
-    "Tell me about Olli Answers",
-    "How did Ogy cut ~$900K in Snowflake spend?",
-    "What's Ogy's tech stack?",
+    "What was Ogy's role on Olli Answers?",
+    "How does Ogy build with AI tools?",
+    "Tell me about the anomaly detection product",
   ],
 };
 
 // Headline impact numbers. CountUp animates the numeric part.
 export const stats = [
-  { value: "$900K", label: "Annual Snowflake spend cut" },
-  { value: "55%", label: "Faster ETL on priority pipelines" },
-  { value: "10K+", label: "AI assistant answers in year one" },
-  { value: "399", label: "Dashboards migrated, zero loss" },
+  { value: "4", label: "Teams adopted my anomaly product" },
+  { value: "3", label: "Major ad issues it caught in 2 months" },
+  { value: "10K+", label: "AI assistant answers, 286 users" },
+  { value: "~1", label: "Month to move core pipelines to Databricks" },
 ];
 
 export const about = {
-  lead: "I turn ambiguous, cross-team business problems into data platforms and products that move product strategy, operations and revenue.",
+  lead: "I build data and AI products end to end, and I use AI tools to build them faster.",
   body: [
-    "My work sits where data engineering meets ad tech. I partner with Product, Sales, Marketing and Engineering to define metrics, build trusted datasets, set governance standards and put self-service analytics in people's hands, across enterprise-scale platforms serving brands like HBO Max, CNN and Bleacher Report.",
-    "Lately that means shipping AI into the workflow: LLM-powered assistants, anomaly detection systems and automated reporting that cut the ticket queue and get answers to stakeholders faster. Underneath it all is the unglamorous part I care about most: experimentation, causal measurement, attribution and data quality that make the numbers trustworthy.",
+    "For almost seven years I owned the reporting stack behind Warner Bros. Discovery's digital video ad revenue: Snowflake and Databricks pipelines, the Looker semantic layer, and the dashboards Ad Sales, Finance, Yield and leadership used every day across HBO Max, CNN, TNT, Bleacher Report and more.",
+    "In my last two years the work became products: an anomaly detection system that four teams adopted and that caught issues other monitoring missed, an automated daily Ad Health newsletter, and the Ad Sales side of the organization's first RAG assistant. I work AI-first, with Claude Code, Cursor and Databricks Assistant, and I keep the guardrails (freshness gates, parity checks, smoke tests) that make what I ship trustworthy.",
   ],
   pillars: [
     {
       code: "01",
-      title: "Scalable platforms",
-      text: "Cloud pipelines and dimensional models tuned for cost and speed. Snowflake, Databricks and Airflow, built to grow with the business.",
+      title: "End-to-end products",
+      text: "From statistical model and pipeline to dashboard, automated delivery and adoption. Built for the people who use them every day.",
     },
     {
       code: "02",
-      title: "Trusted metrics",
-      text: "Metric standardization, data quality, observability and governance, so every number in the room means the same thing.",
+      title: "Pipelines that fail loudly",
+      text: "Snowflake, Databricks and Airflow with freshness gates, idempotent loads, parity checks and smoke tests, so bad data never reaches a dashboard quietly.",
     },
     {
       code: "03",
-      title: "AI in production",
-      text: "LLM assistants, anomaly detection and automated insight, layered on clean data and shipped to real users.",
+      title: "AI-first building",
+      text: "Claude Code to plan and prototype, Cursor for production code, Databricks Assistant for model code, and RAG with MCP for assistants grounded in real docs.",
     },
   ],
 };
@@ -67,33 +67,33 @@ export const about = {
 export const stack = [
   {
     group: "Cloud & Warehouse",
-    items: ["Snowflake", "Databricks", "Unity Catalog / Delta", "AWS", "GCP"],
+    items: ["Snowflake", "Databricks", "Unity Catalog / Delta", "AWS"],
   },
   {
     group: "Engineering",
-    items: ["Python", "PySpark / Spark", "SQL", "Scala", "Airflow", "Docker", "Git", "Django"],
+    items: ["Python", "PySpark / Spark", "SQL", "Airflow", "Docker", "GitHub Actions", "Ruby"],
   },
   {
     group: "Analytics & BI",
-    items: ["Looker / LookML", "Dimensional modeling", "Metric design", "Self-service BI", "Data governance"],
+    items: ["Looker / LookML", "Looker API / SDK", "Semantic layer", "Metric design", "Self-service BI"],
   },
   {
     group: "AI & LLM",
-    items: ["LLM assistants", "Anomaly detection", "Automated insight", "GitHub Copilot", "Cursor"],
+    items: ["Claude Code", "Claude", "Cursor", "Databricks Assistant", "GitHub Copilot", "RAG + MCP", "LLM evaluation"],
   },
   {
     group: "Ad Tech",
-    items: ["FreeWheel", "Google Ad Manager", "Operative One", "Salesforce", "Programmatic SSP / DSP"],
+    items: ["FreeWheel", "Google Ad Manager", "Operative One", "Salesforce", "STAQ", "IAS / Nielsen", "Programmatic SSP / DSP"],
   },
   {
-    group: "Science & Methods",
-    items: ["A/B testing", "Causal measurement", "Attribution", "Forecasting (Prophet)", "Statistical modeling"],
+    group: "Statistics & Quality",
+    items: ["Anomaly detection", "Modified Z-scores", "Forecasting (Prophet)", "Incrementality", "Data observability"],
   },
 ];
 
 export const marquee = [
   "Snowflake", "Databricks", "PySpark", "Airflow", "LookML", "FreeWheel", "Google Ad Manager",
-  "LLMs", "Anomaly Detection", "A/B Testing", "Attribution", "Python", "AWS", "GCP",
+  "Claude Code", "Cursor", "RAG", "MCP", "Anomaly Detection", "Python", "AWS",
 ];
 
 export type Role = {
@@ -118,15 +118,16 @@ export const journey: Role[] = [
     duration: "6 yrs 10 mos",
     location: "New York, NY",
     summary:
-      "Reporting, predictive modeling and self-service analytics for Ad Sales. Turning raw ad-platform data into usable insight, and improving platform-health dashboards and A/B readouts through standardized metrics, data quality and observability.",
+      "Owned the reporting stack behind digital video ad revenue and inventory for Digital Global Ad Sales (domestic, EMEA and LATAM): Snowflake and Databricks pipelines, the Looker semantic layer, and the dashboards the business used every day. Joined in 2020 when the business was part of Turner (WarnerMedia).",
     highlights: [
-      "Cut annual Snowflake spend by ~$900K through warehouse optimization, schema rationalization and data lifecycle governance.",
-      "Sped up two high-priority ETL pipelines by ~55% (90 → 40 min) with redesigned transformations and Airflow/Databricks parallelization.",
-      "Built and launched a 0→1 LLM-powered analytics assistant for Ad Sales: 10,056 answers for 286 users in 12 months, presented to 150+ stakeholders at WBD Data Days.",
-      "Built a daily PySpark anomaly pipeline in Databricks monitoring 125 KPI–dimension combinations across HBO Max ad delivery.",
-      "Automated recurring ad hoc reporting into governed Looker explores with Product, Ad Ops, HBO Max, CNN and Bleacher Report teams.",
+      "Built an end-to-end anomaly detection product for HBO Max ad delivery (Databricks model → Looker dashboards → automated daily newsletter). Adopted by Ad Tech, Ad Sales, Engineering and Yield, it caught three major device- and region-level issues in its first two months, including slow declines that Monte Carlo readiness checks missed.",
+      "Prototyped the Ad Health newsletter with Claude, built it in Cursor and shipped it with GitHub Actions: a daily report with a revenue-at-risk KPI and links into a 90-day drilldown.",
+      "Led the Ad Sales side of Olli Answers, the organization's first RAG assistant: started the partnership, interviewed global stakeholders, wrote all 20+ prompts and standardized 30+ product documents. 10,000+ responses across 286 active users.",
+      "Migrated the GAM, Salesforce, Operative One and IAS pipelines from Snowflake to Databricks across two repositories in about a month with AI-assisted review, matching legacy impressions within 0.0001% per day, and wrote the migration playbook.",
+      "Owned the 16-step pipeline reconciling Google Ad Manager delivery, programmatic revenue and Operative One bookings into the daily source of truth for ad revenue.",
+      "Smaller wins: an information-schema query that found unused tables for admins to drop (~$900K a year saved), and concurrent jobs that cut two pipelines from ~90 to ~40 minutes.",
     ],
-    tags: ["Snowflake", "Databricks", "Airflow", "Looker", "LLMs", "FreeWheel"],
+    tags: ["Snowflake", "Databricks", "Airflow", "Looker", "Claude Code", "Cursor", "FreeWheel"],
   },
   {
     company: "3Q Digital",
@@ -136,10 +137,11 @@ export const journey: Role[] = [
     duration: "1 yr 4 mos",
     location: "New York, NY",
     summary:
-      "Built data science models and delivered insights to enterprise clients on 3Q Digital's Decision Sciences team, a specialized analytics group.",
+      "Marketing measurement for enterprise advertisers on 3Q Digital's Decision Sciences team: forecasting, budgeting and incrementality.",
     highlights: [
-      "Built Python statistical models for forecasting, budgeting and incrementality analysis that shaped client decisions.",
-      "Used Prophet forecasting to optimize cross-channel media allocation and improve quarterly spend efficiency.",
+      "Built forecasting and budgeting models for enterprise advertisers.",
+      "Used Prophet-based forecasts to guide cross-channel budget allocation.",
+      "Ran incrementality analyses to measure the true lift of paid media.",
     ],
     tags: ["Python", "Prophet", "Incrementality", "AdTech"],
   },
@@ -202,136 +204,137 @@ export type Project = {
 // Case studies. Each gets its own page at /work/<slug>.
 export const projects: Project[] = [
   {
+    slug: "ad-anomaly-detection",
+    title: "Ad Health: Anomaly Detection",
+    category: "AI Product · Monitoring",
+    summary:
+      "An end-to-end early-warning product for HBO Max ad delivery: a Databricks model, Looker dashboards and an automated daily newsletter that four teams adopted.",
+    metrics: [
+      { value: "4", label: "Teams adopted it" },
+      { value: "3", label: "Major issues caught in 2 months" },
+      { value: "~125", label: "KPI × dimension slices scored daily" },
+      { value: "3", label: "Regions: US, EMEA, LATAM" },
+    ],
+    overview:
+      "Capacity, revenue and delivery shocks in HBO Max ad inventory were caught by hand, and sometimes late: a sharp drop on a major connected-TV platform once went unnoticed for days. I built a product that turns \"someone happened to notice\" into a daily, automated early warning, from statistical model to dashboard to inbox.",
+    built: [
+      "Detect: a Databricks model scoring capacity, revenue, eCPM, sell-through and monetized ad views across every one-, two- and three-way combination of territory, device, ad unit and more, with standard and median-based (modified) Z-scores that hold up on skewed ad data.",
+      "Streak detection: alerts fire when a measure stays out of bounds for two or more days, which catches slow declines a single-day check misses.",
+      "Guardrails: a freshness gate stops the run on missing data, ratio metrics are recomputed from base components, and writes are idempotent with full score history.",
+      "Visualize: Looker dashboards with a big-picture view, a daily drill, color-coded scores, active streaks and a 90-day drilldown linked from every value.",
+      "Notify: the daily Ad Health newsletter, prototyped with Claude, built in Cursor and shipped with GitHub Actions. It reads the dashboard's own tiles, so email and dashboard always agree, and includes a revenue-at-risk KPI.",
+    ],
+    impact: [
+      "Adopted by Ad Tech, Ad Sales, Engineering and Yield, and quickly became part of their daily routines.",
+      "Caught three major device- and region-level issues in its first two months, including slow declines that the engineering team's Monte Carlo readiness checks missed.",
+      "Became part of incident response: EMEA and LATAM teams escalated its alerts into cross-team incidents on their own.",
+    ],
+    stack: ["Databricks", "PySpark", "Unity Catalog", "Snowflake", "Looker SDK", "Airflow", "GitHub Actions", "Claude", "Cursor"],
+  },
+  {
     slug: "olli-answers",
     title: "Olli Answers",
     category: "AI & LLM",
     summary:
-      "A 0→1 LLM-powered knowledge and analytics assistant that gives ad sales teams instant, governed answers instead of a ticket queue.",
+      "The organization's first RAG assistant. I led its Ad Sales side, from stakeholder interviews and every prompt to the knowledge base, MCP retrieval and model evaluation.",
     metrics: [
-      { value: "10,056", label: "Answers in 12 months" },
+      { value: "10K+", label: "Responses in 12 months" },
       { value: "286", label: "Active users" },
-      { value: "~838", label: "Interactions / month" },
-      { value: "150+", label: "Stakeholders at WBD Data Days" },
+      { value: "20+", label: "Prompts written" },
+      { value: "30+", label: "Product docs standardized" },
     ],
     overview:
-      "Advertising teams were losing time to repetitive Slack requests, Jira tickets and documentation hunts. Olli Answers is an internal AI assistant that consolidates ad product knowledge, analytics resources and strategic guidance into one conversational interface, augmenting Slack-based support for sales, strategy and operations.",
+      "Ad Sales knowledge was scattered across decks, Looker, Slack and individual experts, and teams asked the same questions again and again. The data platform team built the assistant platform; I started the partnership that brought it to Ad Sales and owned the Ad Sales domain end to end.",
     built: [
-      "Consolidated knowledge across the ad suite (Max, discovery+, streaming, interactive, pause ads and more) with direct links to go-to-market resources and official product specs.",
-      "Defined supported use cases (product guidance, strategy comparisons, Looker wayfinding) with clear escalation paths for pricing, campaign performance and sponsorship questions.",
-      "Translated complex product and targeting information into clear, multilingual guidance for non-technical global teams.",
+      "Interviewed global ad sales stakeholders to define what the assistant needed to answer, and helped build the Looker metadata it uses to point people to the right explores.",
+      "Wrote all 20+ prompts, and used Cursor to standardize 30+ ad product documents into an LLM-ready knowledge base.",
+      "Moved retrieval to a Confluence folder through an MCP connector, so product teams' latest docs reach the assistant without manual reloads.",
+      "Ran a cross-model evaluation of its answers and used Claude to turn the results into model-comparison documents.",
+      "Defined guardrails: no revenue figures, pricing, query generation or client performance; link to official sources and never invent data.",
     ],
     impact: [
-      "10,056 responses across 286 active users in the first 12 months.",
-      "Reduced repetitive Slack requests, Jira tickets and manual documentation searches.",
-      "Presented outcomes to 150+ stakeholders at WBD Data Days.",
+      "10,000+ responses across 286 active users in 12 months, about 840 a month.",
+      "Presented the early version (\"Daisy\") at WBD Data Days to 150+ employees.",
+      "Fewer repeat questions to the analytics team and product helplines, with answers anchored to official sources.",
     ],
-    stack: ["LLMs", "Slack", "Knowledge retrieval", "Governance guardrails"],
+    stack: ["RAG", "MCP", "Confluence", "Prompt design", "LLM evaluation", "Claude", "Cursor"],
   },
   {
-    slug: "ad-anomaly-detection",
-    title: "Ad Delivery Anomaly Radar",
-    category: "Data Science · Monitoring",
+    slug: "databricks-migration",
+    title: "Snowflake → Databricks Migration",
+    category: "Data Platform",
     summary:
-      "A daily PySpark pipeline that scores ad-delivery anomalies across 125 KPI–dimension combinations and alerts leadership before revenue is hit.",
+      "Moving the core ad revenue pipelines to Databricks across two repositories in about a month, with AI-assisted review and validation designed up front.",
     metrics: [
-      { value: "125", label: "KPI × dimension combos" },
-      { value: "25", label: "Dimension groupings" },
-      { value: "4", label: "Global regions covered" },
-      { value: "Daily", label: "Automated cadence" },
+      { value: "~1", label: "Month to migrate" },
+      { value: "0.0001%", label: "Daily impression parity" },
+      { value: "2", label: "Repositories moved together" },
+      { value: "13", label: "Checklist items in the playbook" },
     ],
     overview:
-      "Ad-serving data is skewed and noisy, and simple thresholds miss real problems while flagging false ones. I built an end-to-end detection system on Databricks that monitors capacity, revenue, monetized ad views, eCPM and sell-through for HBO Max inventory, then surfaces the results in Looker and in an automated summary for ad product leadership.",
+      "The Looker-facing tables and jobs for Google Ad Manager, Salesforce, Operative One, IAS and more had to move from legacy Snowflake schemas to Databricks without breaking the revenue reporting the business ran on.",
     built: [
-      "Dual scoring with standard Z-scores and MAD-based Modified Z-scores (Iglewicz & Hoaglin thresholds) to stay robust on skewed data.",
-      "25 multi-dimensional groupings across territory, device, ad unit, utilization type and day of week for granular root-cause analysis.",
-      "Ratio KPIs (eCPM, sell-through) recomputed from base components to remove aggregation bias.",
-      "Idempotent daily inserts into Unity Catalog Delta tables with schema evolution and full audit metadata per row.",
-      "Curated outputs mirrored to Snowflake for Looker, with reconciliation checks against raw source aggregates.",
+      "Used AI to review every change, trace the impact of shared functions on downstream jobs, and find inconsistencies across the ETL and Looker repositories.",
+      "Root-caused early rollbacks: the new source re-encoded values while downstream filters stayed case-sensitive, so outputs emptied without any task failing. Fixed by normalizing at ingest.",
+      "Absorbed a ~7× grain increase in the new GAM source with an aggregation layer, so downstream SQL barely changed.",
+      "Validated on metric sums over closed windows, not row counts, with a shadow smoke test requiring zero differences before cutover.",
+      "Wrote the migration playbook: a 13-point checklist, five failure modes and their guards, a validation standard and rollback rules.",
     ],
     impact: [
-      "Ad Health summary giving ad product leadership visibility into delivery anomalies across US, EMEA, LATAM and APAC.",
-      "Capacity-per-hour and baseline frameworks that separate operational capacity issues from revenue-impacting incidents.",
-      "Safe re-runs and traceable results, so alerts can be trusted and audited.",
+      "GAM, Salesforce, Operative One, IAS and other jobs running on Databricks.",
+      "GAM impressions within 0.0001% per day of the legacy pipeline.",
+      "A reusable playbook that turns three rollbacks into lessons for the next migration.",
     ],
-    stack: ["Databricks", "PySpark", "Unity Catalog", "Snowflake", "Looker", "Airflow"],
+    stack: ["Databricks", "Snowflake", "Airflow", "Looker", "GitHub", "AI code review"],
   },
   {
     slug: "bid-funnel",
     title: "Programmatic Bid Funnel",
     category: "Ad Tech · Analytics Engineering",
     summary:
-      "One source of truth for programmatic demand, from received bids to ad views, across every DSP, deal and piece of HBO Max inventory.",
+      "One end-to-end view of programmatic demand on HBO Max inventory, from received bids to ad views, across every DSP, deal and piece of inventory.",
     metrics: [
-      { value: "8", label: "Core KPIs defined" },
+      { value: "8", label: "KPI tiles" },
       { value: "4", label: "Funnel stages tracked" },
-      { value: "Hourly", label: "Self-serve refresh" },
-      { value: "1", label: "Unified source of truth" },
+      { value: "7", label: "Global filters" },
+      { value: "Hourly", label: "Refresh" },
     ],
     overview:
-      "Programmatic performance lived in fragmented queries and one-off explores. I built a unified LookML dashboard that follows demand through Received → Valid → Selected → Ad Views, so ad ops, programmatic, sales and yield teams can see where demand converts and where revenue leaks.",
+      "Programmatic performance lived in ad hoc explores and one-off queries. I built a Looker dashboard that follows demand through Received → Valid → Selected → Ad Views, so programmatic, yield, sales, ad engineering and finance teams can see where demand converts and where revenue leaks.",
     built: [
-      "Eight core KPIs including Valid Bid Rate, Win/Selection Rate, Clearing vs. Bid CPM and deal pacing, with automated alerts for under- and over-pacing deals.",
-      "DSP-level performance grids and failure/filter-reason leaderboards to isolate demand leakage across ad-serving paths.",
-      "Self-service filtering by DSP, region, country, site, deal type and priority so every team works from consistent metric logic.",
-      "An executive summary translating funnel and revenue signals into leadership-ready insight.",
+      "An eight-tile KPI strip with trends, demand-partner performance, inventory and content views, and funnel leakage by failure and filter reason.",
+      "DSP and buyer performance, including win rates and bid versus clearing price.",
+      "Yield by region, device, site, country, modality, genre and series.",
+      "A deal grid flagging under-pacing (below 80% of goal) and over-pacing (above 99%).",
     ],
     impact: [
-      "Replaced fragmented queries with an hourly-refreshed, self-serve reporting layer.",
-      "Eliminated recurring ad hoc requests via multi-dimensional yield analysis by region, device, country, site, genre and series.",
-      "Gave demand partners clear accountability through win-rate and clearing-price benchmarks.",
+      "Replaced ad hoc explores and one-off queries with one self-serve, hourly-refreshed view.",
+      "Every team works from the same metric logic, with seven global filters and a 14-day default window.",
     ],
     stack: ["Looker / LookML", "Snowflake", "FreeWheel", "Programmatic SSP / DSP"],
-  },
-  {
-    slug: "snowflake-optimization",
-    title: "Warehouse Cost & Speed",
-    category: "Data Platform",
-    summary:
-      "Re-engineering warehouse usage and core pipelines to cut ~$900K in annual Snowflake spend and more than halve ETL runtimes.",
-    metrics: [
-      { value: "~$900K", label: "Annual spend reduced" },
-      { value: "55%", label: "Faster ETL" },
-      { value: "90→40", label: "Minutes per run" },
-      { value: "2", label: "Priority pipelines rebuilt" },
-    ],
-    overview:
-      "As analytics workloads grew, so did the bill and the wait times. I attacked both: rationalizing schemas and warehouse configuration for cost, and redesigning transformations and orchestration on the pipelines the business depends on most.",
-    built: [
-      "Warehouse optimization, schema rationalization and data lifecycle governance across analytics workloads.",
-      "Redesigned transformations using UDFs, CTEs and better join strategies.",
-      "Parallelized orchestration across Airflow and Databricks.",
-      "Readiness and health checks on key Looker explores covering cost, reliability and PDT configuration.",
-    ],
-    impact: [
-      "~$900K reduction in annual Snowflake spend.",
-      "ETL on two high-priority pipelines dropped from ~90 to ~40 minutes.",
-      "A leaner, more scalable platform for every downstream dashboard.",
-    ],
-    stack: ["Snowflake", "SQL", "Airflow", "Databricks", "Looker"],
   },
   {
     slug: "looker-migration",
     title: "Looker Platform Migration",
     category: "BI Engineering",
     summary:
-      "An automated, auditable migration of an entire legacy Turner Looker estate into the Warner Bros. Discovery BI platform.",
+      "An automated migration of the legacy Turner Looker content into the Warner Bros. Discovery instance: nearly 1,160 dashboards and Looks across 60+ folders.",
     metrics: [
       { value: "399", label: "Dashboards migrated" },
       { value: "759", label: "Looks migrated" },
-      { value: "1,232", label: "Versioned JSON artifacts" },
-      { value: "60+", label: "Business-unit folders" },
+      { value: "1,169", label: "Files exported" },
+      { value: "60+", label: "Team and business-unit folders" },
     ],
     overview:
-      "Post-merger, years of business-critical Looker content had to move from the legacy Turner instance to WBD without breaking anything. Instead of a manual lift, I built an automated, repeatable pipeline with full traceability and rollback readiness.",
+      "After the merger, years of business-critical Looker content had to move from the legacy Turner instance to WBD. Instead of a manual lift, I built an automated, repeatable export, clean and import pipeline.",
     built: [
-      "An automated gzr-based export, clean and import pipeline across 60+ business-unit folders.",
-      "Python and Ruby tooling for recursive folder traversal, artifact classification and filename-based routing.",
-      "A versioned archive of 1,232 JSON artifacts for validation, traceability and rollback.",
+      "Export and import scripts on the gzr CLI, with full-folder and standalone exports.",
+      "A Python cleaner that strips alert definitions from dashboard files to prevent import failures and unwanted notifications.",
+      "A recursive importer that routes files by type, and a runner that aborts if either export or import fails.",
     ],
     impact: [
-      "399 dashboards and 759 Looks migrated with complete data integrity.",
-      "Manual migration effort and operational errors eliminated.",
-      "Every batch auditable and reversible.",
+      "399 dashboards and 759 Looks moved across 60+ folders.",
+      "An archive of every exported file, by team and folder, as the record of what moved.",
     ],
     stack: ["Looker", "gzr CLI", "Python", "Ruby", "JSON"],
   },
@@ -348,15 +351,15 @@ export const projects: Project[] = [
       { value: "All", label: "Custom-paced line items covered" },
     ],
     overview:
-      "Ad campaigns often commit to custom delivery curves (say 20% by one date, 50% by the next) rather than flat daily pacing. Reporting needed to judge whether a campaign was on, ahead of or behind its actual committed shape.",
+      "Ad campaigns often commit to custom delivery curves (say 20% by one date, 50% by the next, 100% by month-end) rather than flat daily pacing. Reporting needed to judge whether a campaign was on, ahead of or behind its actual committed shape.",
     built: [
-      "Parsed custom pacing commitments from the order management system into a calendar-filled daily pacing curve.",
-      "Mapped each day's curve onto contracted totals to produce expected impressions, quantity, gross and net cost, plus running totals.",
-      "Exposed the results to Looker so Ad Ops, Finance and sales teams can see delivery against the committed curve.",
+      "Parsed each line item's pacing checkpoints from Operative One, added 0% and 100% bookends at flight start and end, and built a day-by-day calendar.",
+      "Mapped each day's committed percentage onto contracted totals to produce expected impressions, quantity, gross and net cost, plus running totals.",
+      "Built as views, so upstream changes flow through immediately, and documented with lineage, gotchas and a decision log.",
     ],
     impact: [
-      "Accurate on-, ahead- or behind-pace reporting for custom-paced campaigns.",
-      "A clean, reusable layer that downstream dashboards join straight onto actuals.",
+      "Ad Ops and Finance can see whether a custom-paced campaign is ahead of, on or behind plan.",
+      "A clean layer that Looker joins straight onto GAM, FreeWheel and STAQ actuals.",
     ],
     stack: ["Snowflake", "SQL", "Operative One", "Looker"],
   },
