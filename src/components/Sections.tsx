@@ -19,7 +19,7 @@ import { SectionHeading } from "./SectionHeading";
 
 const wrap = "mx-auto max-w-7xl px-6 lg:px-10";
 
-/** Highlights numbers (e.g. ~$900K, 55%, 90 → 40, 10,056, 150+) in acid. */
+/** Highlights numbers (e.g. 10,000+, 0.0001%, 90 → 40, 150+) in acid. */
 export function Emphasize({ text }: { text: string }) {
   const re = /(~?\$?\d[\d,.]*(?:\s?→\s?\d+)?\s?(?:%|K\b|\+|×)?)/g;
   return (

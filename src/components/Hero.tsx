@@ -56,7 +56,7 @@ export function Hero() {
         <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-acid">
-              <Scramble text="Data Science & Analytics Engineering" />
+              <Scramble text="Analytics Engineering · Data & AI Products" />
             </p>
             <h1 className="mt-6 text-[clamp(3.6rem,11vw,9.5rem)] font-semibold leading-[0.86] tracking-[-0.055em]">
               <span className="block">{profile.firstName}</span>
